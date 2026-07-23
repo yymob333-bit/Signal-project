@@ -1,0 +1,226 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>System</title>
+
+<style>
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#0f0f0f,#000);
+  color:#eaeaea;
+  font-family:-apple-system,BlinkMacSystemFont,Arial;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+}
+
+#app{
+  width:90%;
+  max-width:420px;
+  text-align:center;
+}
+
+h1{
+  font-size:28px;
+  margin:10px 0;
+  letter-spacing:1px;
+}
+
+h2{
+  font-weight:500;
+  opacity:0.9;
+}
+
+p{
+  opacity:0.6;
+  font-size:14px;
+}
+
+button{
+  padding:14px 24px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.15);
+  background:rgba(255,255,255,0.05);
+  color:#fff;
+  font-size:15px;
+  margin:8px;
+  backdrop-filter:blur(10px);
+  transition:0.2s;
+}
+
+button:hover{
+  background:rgba(255,255,255,0.1);
+}
+
+button:active{
+  transform:scale(0.95);
+}
+
+.bar{
+  height:6px;
+  background:#1c1c1c;
+  border-radius:10px;
+  overflow:hidden;
+  margin:25px 0;
+}
+
+.fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#ffffff,#8a8a8a);
+}
+
+.cursor{
+  display:inline-block;
+  width:8px;
+  background:#fff;
+  margin-left:3px;
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{
+  0%,50%,100%{opacity:1}
+  25%,75%{opacity:0}
+}
+
+.glow{
+  text-shadow:0 0 10px rgba(255,255,255,0.6);
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+<h2>Initialize system</h2>
+<button onclick="start()">Start</button>
+</div>
+
+<script>
+
+function set(html){
+  document.getElementById("app").innerHTML = html;
+}
+
+function start(){
+  set("<h2>Connecting...</h2><div class='bar'><div id='f' class='fill'></div></div>");
+
+  setTimeout(()=>{
+    let f = document.getElementById("f");
+    let p = 0;
+
+    function loop(){
+      p += Math.random()*3;
+      f.style.width = p + "%";
+
+      if(p < 100){
+        setTimeout(loop, 30);
+      }else{
+        analyze();
+      }
+    }
+
+    loop();
+  },100);
+}
+
+function typeLine(el, text, cb){
+  let i = 0;
+
+  function type(){
+    el.innerHTML = text.substring(0, i) + "<span class='cursor'></span>";
+    i++;
+
+    if(i <= text.length){
+      setTimeout(type, 10 + Math.random()*35);
+    }else{
+      el.innerHTML = text;
+      if(cb) setTimeout(cb, 200);
+    }
+  }
+
+  type();
+}
+
+function analyze(){
+  set("<h2>Analyzing</h2><div id='log' style='text-align:left;margin-top:10px'></div>");
+
+  setTimeout(()=>{
+    const log = document.getElementById("log");
+
+    const lines = [
+      "> initializing secure channel...",
+      "> accessing device memory...",
+      "> decrypting user signature...",
+      "> matching identity...",
+      "> bypassing restrictions...",
+      "> finalizing process..."
+    ];
+
+    let i = 0;
+
+    function next(){
+      let div = document.createElement("div");
+      log.appendChild(div);
+
+      typeLine(div, lines[i], ()=>{
+        i++;
+        if(i < lines.length){
+          next();
+        }else{
+          setTimeout(question, 600);
+        }
+      });
+    }
+
+    next();
+  },100);
+}
+
+function question(){
+  set("<h2>Proceed?</h2><button id='yes'>YES</button><button id='no'>NO</button>");
+
+  document.getElementById("yes").onclick = final;
+
+  let no = document.getElementById("no");
+  let tries = 0;
+
+  no.onclick = ()=>{
+    tries++;
+
+    no.style.position = "fixed";
+    no.style.left = Math.random()*(window.innerWidth-100)+"px";
+    no.style.top = Math.random()*(window.innerHeight-60)+"px";
+
+    if(tries > 5){
+      no.innerText = "😅";
+    }
+
+    if(tries > 10){
+      no.remove();
+    }
+  };
+}
+
+function final(){
+  set(`
+    <h2>Access granted</h2>
+    <p>Discord contact detected</p>
+    <h1 class="glow">@fuckksosa.cfkd</h1>
+    <button onclick='copy()'>Copy</button>
+  `);
+}
+
+function copy(){
+  navigator.clipboard.writeText("@fuckksosa.cfkd").catch(()=>{
+    prompt("Copy:", "@fuckksosa.cfkd");
+  });
+}
+
+</script>
+
+</body>
+</html>
